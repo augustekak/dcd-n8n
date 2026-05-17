@@ -6,1372 +6,1358 @@
 <title>DCD × n8n — Account Brief</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
 <style>
-  :root {
-    --bg: #0a0e14;
-    --surface: #111720;
-    --surface2: #161d28;
-    --border: rgba(255,255,255,0.07);
-    --border-bright: rgba(255,255,255,0.15);
-    --accent: #00b07c;
-    --accent2: #00d499;
-    --accent-dim: rgba(0,176,124,0.12);
-    --accent-glow: rgba(0,176,124,0.25);
-    --text: #e8edf4;
-    --text-muted: #7a8899;
-    --text-dim: #4a5568;
-    --warning: #f6ad55;
-    --danger: #fc8181;
-    --gold: #e2b96a;
-    --gold-dim: rgba(226,185,106,0.12);
-    --section-num: rgba(0,176,124,0.18);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── NOISE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.4;
-  }
-
-  .wrapper {
-    position: relative;
-    z-index: 1;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* ── TOP BAR ── */
-  .topbar {
-    border-bottom: 1px solid var(--border);
-    padding: 14px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .topbar-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent);
-  }
-
-  .topbar-logo svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    padding: 72px 0 56px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: -80px;
-    right: -120px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(0,176,124,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-eyebrow {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .hero-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(38px, 6vw, 58px);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 10px;
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--accent2);
-  }
-
-  .hero-sub {
-    font-size: 15px;
-    color: var(--text-muted);
-    margin-bottom: 40px;
-    max-width: 520px;
-    line-height: 1.6;
-  }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
-
-  .badge.urgent {
-    background: rgba(252,129,129,0.08);
-    border-color: rgba(252,129,129,0.25);
-    color: var(--danger);
-  }
-
-  .badge.go {
-    background: var(--accent-dim);
-    border-color: rgba(0,176,124,0.3);
-    color: var(--accent2);
-  }
-
-  /* ── SECTION ── */
-  section {
-    padding: 60px 0;
-    border-bottom: 1px solid var(--border);
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.5s ease forwards;
-  }
-
-  section:nth-child(2) { animation-delay: 0.05s; }
-  section:nth-child(3) { animation-delay: 0.10s; }
-  section:nth-child(4) { animation-delay: 0.15s; }
-  section:nth-child(5) { animation-delay: 0.20s; }
-  section:nth-child(6) { animation-delay: 0.25s; }
-  section:nth-child(7) { animation-delay: 0.30s; }
-  section:nth-child(8) { animation-delay: 0.35s; }
-  section:nth-child(9) { animation-delay: 0.40s; }
-
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 36px;
-  }
-
-  .section-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    background: var(--accent-dim);
-    border-radius: 4px;
-    padding: 3px 8px;
-    margin-top: 6px;
-    flex-shrink: 0;
-  }
-
-  .section-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    line-height: 1.2;
-  }
-
-  /* ── STATS GRID ── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 32px;
-  }
-
-  .stat {
-    background: var(--surface);
-    padding: 24px 20px;
-    transition: background 0.2s;
-  }
-
-  .stat:hover {
-    background: var(--surface2);
-  }
-
-  .stat-value {
-    font-family: 'Syne', sans-serif;
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--accent2);
-    line-height: 1;
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.4;
-  }
-
-  /* ── CARDS ── */
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .card:hover {
-    border-color: var(--border-bright);
-    background: var(--surface2);
-  }
-
-  .card-icon {
-    font-size: 22px;
-    margin-bottom: 12px;
-    display: block;
-  }
-
-  .card-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-
-  .card-body {
-    font-size: 13.5px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── CONTACTS ── */
-  .contacts {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 12px;
-  }
-
-  .contact {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    transition: border-color 0.2s;
-  }
-
-  .contact:hover { border-color: var(--border-bright); }
-
-  .contact.champion {
-    border-color: rgba(0,176,124,0.3);
-    background: rgba(0,176,124,0.04);
-  }
-
-  .contact.decision {
-    border-color: rgba(226,185,106,0.3);
-    background: rgba(226,185,106,0.04);
-  }
-
-  .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    background: var(--surface2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent);
-    flex-shrink: 0;
-    letter-spacing: 0.02em;
-  }
-
-  .avatar.gold { color: var(--gold); }
-
-  .contact-name {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-
-  .contact-role {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-    line-height: 1.4;
-  }
-
-  .contact-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: var(--accent-dim);
-    color: var(--accent2);
-  }
-
-  .contact-tag.gold {
-    background: var(--gold-dim);
-    color: var(--gold);
-  }
-
-  .contact-tag.neutral {
-    background: rgba(122,136,153,0.12);
-    color: var(--text-muted);
-  }
-
-  /* ── TIMELINE ── */
-  .timeline {
-    position: relative;
-    padding-left: 28px;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 6px;
-    bottom: 6px;
-    width: 1px;
-    background: var(--border-bright);
-  }
-
-  .timeline-item {
-    position: relative;
-    margin-bottom: 28px;
-  }
-
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-dot {
-    position: absolute;
-    left: -24px;
-    top: 6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--accent);
-  }
-
-  .timeline-dot.current {
-    background: var(--accent2);
-    box-shadow: 0 0 0 3px rgba(0,212,153,0.2);
-    animation: pulse 2s infinite;
-  }
-
-  .timeline-dot.future {
-    background: var(--surface2);
-    border-color: var(--text-dim);
-    box-shadow: 0 0 0 1px var(--text-dim);
-  }
-
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(0,212,153,0.2); }
-    50% { box-shadow: 0 0 0 6px rgba(0,212,153,0.1); }
-  }
-
-  .timeline-date {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  .timeline-date.future { color: var(--text-dim); }
-
-  .timeline-title {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .timeline-body {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── COMMERCIAL ── */
-  .commercial-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  @media (max-width: 580px) {
-    .commercial-options { grid-template-columns: 1fr; }
-  }
-
-  .commercial-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 24px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-
-  .commercial-card:hover { border-color: var(--border-bright); }
-
-  .commercial-card.recommended {
-    border-color: rgba(0,176,124,0.35);
-    background: linear-gradient(135deg, rgba(0,176,124,0.06) 0%, var(--surface) 60%);
-  }
-
-  .rec-tag {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-family: 'Syne', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent2);
-    background: var(--accent-dim);
-    border-radius: 4px;
-    padding: 3px 8px;
-  }
-
-  .commercial-option-label {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-  }
-
-  .commercial-price {
-    font-family: 'Syne', sans-serif;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .commercial-price span {
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--text-muted);
-  }
-
-  .commercial-period {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 20px;
-  }
-
-  .commercial-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 0;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-  }
-
-  .commercial-line-label { color: var(--text-muted); }
-  .commercial-line-val { color: var(--text); font-weight: 500; }
-
-  /* ── ARCH LAYERS ── */
-  .arch {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-
-  .arch-layer {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    transition: border-color 0.2s;
-  }
-
-  .arch-layer:hover { border-color: var(--border-bright); }
-
-  .arch-layer.active {
-    border-color: rgba(0,176,124,0.35);
-    background: rgba(0,176,124,0.04);
-  }
-
-  .arch-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text-dim);
-    width: 28px;
-    flex-shrink: 0;
-    line-height: 1;
-  }
-
-  .arch-layer.active .arch-num { color: var(--accent); }
-
-  .arch-info { flex: 1; }
-
-  .arch-tool {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .arch-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
-
-  /* ── RISKS ── */
-  .risks { display: flex; flex-direction: column; gap: 10px; }
-
-  .risk {
-    display: flex;
-    gap: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    align-items: flex-start;
-  }
-
-  .risk-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
-
-  .risk-dot.high { background: var(--danger); box-shadow: 0 0 8px rgba(252,129,129,0.4); }
-  .risk-dot.med { background: var(--warning); box-shadow: 0 0 8px rgba(246,173,85,0.4); }
-
-  .risk-level {
-    font-family: 'Syne', sans-serif;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .risk-level.high { color: var(--danger); }
-  .risk-level.med { color: var(--warning); }
-
-  .risk-title {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .risk-body {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── USE CASES ── */
-  .use-cases { display: flex; flex-direction: column; gap: 10px; }
-
-  .use-case {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    transition: border-color 0.2s;
-  }
-
-  .use-case:hover { border-color: var(--border-bright); }
-
-  .uc-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent);
-    background: var(--accent-dim);
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .uc-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .uc-body {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* ── NEXT STEPS ── */
-  .next-steps { display: flex; flex-direction: column; gap: 10px; }
-
-  .next-step {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    font-size: 14px;
-  }
-
-  .next-step.active {
-    border-color: rgba(0,176,124,0.35);
-    background: rgba(0,176,124,0.04);
-  }
-
-  .ns-date {
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    min-width: 100px;
-    letter-spacing: 0.04em;
-  }
-
-  .ns-date.muted {
-    color: var(--text-muted);
-  }
-
-  .ns-text { color: var(--text); }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 36px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  /* ── DIVIDER ── */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 28px 0;
-  }
-
-  p {
-    margin-bottom: 14px;
-    font-size: 14.5px;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  p:last-child { margin-bottom: 0; }
-
-  strong { color: var(--text); font-weight: 500; }
-
-  .n8n-in-arch {
-    display: inline-block;
-    background: var(--accent-dim);
-    color: var(--accent2);
-    font-family: 'Syne', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    letter-spacing: 0.05em;
-  }
-
-  .highlight-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    padding: 16px 20px;
-    margin: 20px 0;
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
+:root {
+  --bg: #090d12;
+  --surface: #101620;
+  --surface2: #151e2a;
+  --border: rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.13);
+  --accent: #00b07c;
+  --accent2: #00d499;
+  --accent-dim: rgba(0,176,124,0.11);
+  --accent-border: rgba(0,176,124,0.28);
+  --text: #e2e9f2;
+  --muted: #748394;
+  --dim: #3d4d5e;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --gold: #e2b96a;
+  --gold-dim: rgba(226,185,106,0.1);
+  --gold-border: rgba(226,185,106,0.28);
+  --nav-w: 200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 48px;
+}
+
+/* ── STICKY NAV ── */
+.sidenav {
+  width: var(--nav-w);
+  flex-shrink: 0;
+  position: sticky;
+  top: 32px;
+  align-self: flex-start;
+  height: fit-content;
+  padding-top: 120px;
+}
+
+.sidenav-inner {
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+
+.sidenav-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+
+.sidenav a {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 0;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+  line-height: 1.3;
+}
+
+.sidenav a:hover { color: var(--text); }
+.sidenav a.active { color: var(--accent2); }
+
+.sidenav-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.sidenav-meta {
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+/* ── MAIN ── */
+main {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 80px;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.n8n-logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.n8n-logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 16px;
+  height: 16px;
+}
+
+.n8n-logo-grid span {
+  display: block;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.topbar-right {
+  font-family: 'Syne', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ── HERO ── */
+.hero {
+  padding: 64px 0 52px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -100px; right: -80px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(0,176,124,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 20px; height: 1px;
+  background: var(--accent);
+}
+
+h1.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 5.5vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+h1.hero-title em {
+  font-style: italic;
+  color: var(--accent2);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.badge.green {
+  background: var(--accent-dim);
+  border-color: var(--accent-border);
+  color: var(--accent2);
+}
+
+.badge.red {
+  background: rgba(248,113,113,0.08);
+  border-color: rgba(248,113,113,0.25);
+  color: var(--danger);
+}
+
+/* ── SECTION ── */
+section {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+section:last-child { border-bottom: none; }
+
+.sec-hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.sec-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-radius: 4px;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
+
+h2.sec-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 14px;
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+p:last-child { margin-bottom: 0; }
+strong { color: var(--text); font-weight: 500; }
+
+/* ── CALLOUT ── */
+.callout {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.callout.warn {
+  border-left-color: var(--warn);
+}
+
+/* ── ARCH ── */
+.arch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 24px 0;
+  position: relative;
+}
+
+.arch::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 36px;
+  bottom: 36px;
+  width: 1px;
+  background: var(--border-hi);
+}
+
+.arch-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+  position: relative;
+}
+
+.arch-row:hover { border-color: var(--border-hi); }
+
+.arch-row.active {
+  border-color: var(--accent-border);
+  background: linear-gradient(90deg, rgba(0,176,124,0.05) 0%, var(--surface) 100%);
+}
+
+.arch-n {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dim);
+  width: 26px;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.arch-row.active .arch-n { color: var(--accent); }
+
+.arch-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.here-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: var(--accent-dim);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.arch-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.stat {
+  background: var(--surface);
+  padding: 22px 18px;
+  transition: background 0.15s;
+}
+
+.stat:hover { background: var(--surface2); }
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent2);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* ── CONTACTS ── */
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.contact {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: border-color 0.2s;
+}
+
+.contact:hover { border-color: var(--border-hi); }
+.contact.gold { border-color: var(--gold-border); background: var(--gold-dim); }
+.contact.green { border-color: var(--accent-border); background: var(--accent-dim); }
+.contact.full { grid-column: 1 / -1; }
+
+.av {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.av.gold { color: var(--gold); }
+
+.c-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.c-role { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 6px; }
+
+.c-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--accent-dim);
+  color: var(--accent2);
+}
+
+.c-tag.gold { background: var(--gold-dim); color: var(--gold); border: 1px solid var(--gold-border); }
+.c-tag.neutral { background: rgba(116,131,148,0.12); color: var(--muted); }
+
+/* ── USE CASES ── */
+.use-cases { display: flex; flex-direction: column; gap: 8px; }
+
+.uc {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: border-color 0.2s;
+}
+
+.uc:hover { border-color: var(--border-hi); }
+
+.uc-n {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-dim);
+  width: 26px; height: 26px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.uc-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.uc-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── TECH GRID ── */
+.tech-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tech-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+
+.tech-card:hover { border-color: var(--border-hi); }
+
+.tech-icon { font-size: 20px; margin-bottom: 10px; display: block; }
+
+.tech-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.tech-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── TIMELINE ── */
+.timeline { padding-left: 24px; position: relative; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent-border), var(--border) 75%);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.tl-item:last-child { margin-bottom: 0; }
+
+.tl-dot {
+  position: absolute;
+  left: -20px; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.tl-dot.now {
+  background: var(--accent2);
+  width: 11px; height: 11px;
+  left: -21px; top: 5px;
+  box-shadow: 0 0 0 3px rgba(0,212,153,0.18);
+  animation: tlpulse 2s infinite;
+}
+
+.tl-dot.future {
+  background: var(--surface2);
+  box-shadow: 0 0 0 1px var(--dim);
+}
+
+@keyframes tlpulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(0,212,153,0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(0,212,153,0.08); }
+}
+
+.tl-date {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.tl-date.future { color: var(--dim); }
+.tl-date.now { color: var(--accent2); }
+
+.tl-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.tl-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.tl-now-tag {
+  display: inline-block;
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── COMMERCIAL ── */
+.commercial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.com-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.com-card:hover { border-color: var(--border-hi); }
+
+.com-card.rec {
+  border-color: var(--accent-border);
+  background: linear-gradient(145deg, rgba(0,176,124,0.07) 0%, var(--surface) 50%);
+}
+
+.com-card.full { grid-column: 1 / -1; }
+
+.rec-badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: var(--accent-dim);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+
+.com-option {
+  font-family: 'Syne', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.com-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.com-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+
+.com-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+
+.com-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.com-row-lbl { color: var(--muted); }
+.com-row-val { color: var(--text); font-weight: 500; }
+
+/* ── NEXT STEPS ── */
+.next-steps { display: flex; flex-direction: column; gap: 8px; }
+
+.ns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 13.5px;
+}
+
+.ns.now {
+  border-color: var(--accent-border);
+  background: rgba(0,176,124,0.04);
+}
+
+.ns-date {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 110px;
+  flex-shrink: 0;
+  padding-top: 2px;
+  line-height: 1.4;
+}
+
+.ns-date.muted { color: var(--muted); }
+.ns-text { color: var(--muted); line-height: 1.6; }
+.ns-text strong { color: var(--text); }
+
+/* ── RISKS ── */
+.risks { display: flex; flex-direction: column; gap: 8px; }
+
+.risk {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.risk-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.risk-dot.high { background: var(--danger); box-shadow: 0 0 8px rgba(248,113,113,0.35); }
+.risk-dot.med { background: var(--warn); box-shadow: 0 0 8px rgba(251,191,36,0.3); }
+
+.risk-lv {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.risk-lv.high { color: var(--danger); }
+.risk-lv.med { color: var(--warn); }
+
+.risk-title { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+.risk-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dim);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 0.45s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero { animation: fadeUp 0.4s ease forwards; }
+section { animation: fadeUp 0.45s ease both; }
+section:nth-child(1) { animation-delay: 0.05s; }
+section:nth-child(2) { animation-delay: 0.10s; }
+section:nth-child(3) { animation-delay: 0.14s; }
+section:nth-child(4) { animation-delay: 0.18s; }
+section:nth-child(5) { animation-delay: 0.22s; }
+section:nth-child(6) { animation-delay: 0.26s; }
+section:nth-child(7) { animation-delay: 0.30s; }
+section:nth-child(8) { animation-delay: 0.34s; }
+section:nth-child(9) { animation-delay: 0.38s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 820px) {
+  .sidenav { display: none; }
+  .layout { padding: 0 16px; }
+  .contacts { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .commercial-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .com-card.full { grid-column: 1; }
+  .contact.full { grid-column: 1; }
+}
 </style>
 </head>
 <body>
 
 <!-- TOP BAR -->
-<div class="wrapper">
-  <div class="topbar">
-    <div class="topbar-logo">
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 8h6v6H8zM18 8h6v6h-6zM8 18h6v6H8zM18 18h6v6h-6z" fill="currentColor" opacity="0.6"/>
-        <path d="M14 11h4M11 14v4M21 14v4M14 21h4" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="n8n-logo">
+      <div class="n8n-logo-grid">
+        <span></span><span></span><span></span><span></span>
+      </div>
       n8n
     </div>
-    <span>Account Brief · Confidential · May 2026</span>
-    <span>Auguste Kakneviciute · Senior AE</span>
+    <span style="color:var(--dim);font-weight:400;font-size:12px;">/ Account Brief</span>
   </div>
+  <div class="topbar-right">Confidential · May 2026</div>
 </div>
 
-<!-- HERO -->
-<div class="wrapper">
-  <div class="hero">
-    <div class="hero-eyebrow">Active Deal · Abu Dhabi, UAE</div>
-    <h1 class="hero-title">DCD × <em>n8n</em></h1>
-    <p class="hero-sub">
-      Department of Community Development — Abu Dhabi Government. Multi-entity agentic platform rollout covering 5 social sector organizations. Self-hosted on Azure. Decision imminent.
-    </p>
-    <div class="hero-meta">
-      <span class="badge go">🟢 Decision Imminent</span>
-      <span class="badge urgent">⚡ Behind schedule — urgent</span>
-      <span class="badge">Enterprise · Self-hosted Azure</span>
-      <span class="badge">Azure Marketplace procurement</span>
-      <span class="badge">€57K – €105K / yr</span>
-    </div>
-  </div>
-</div>
+<div class="layout">
 
-<!-- SECTION 01 — BACKGROUND -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <h2 class="section-title">Background & Strategic Context</h2>
-    </div>
-
-    <p>
-      DCD (Department of Community Development) is the <strong>regulator and custodian of Abu Dhabi's entire social sector</strong>, which spans five additional government entities. They are under board-level KPI pressure to deploy agentic AI capabilities across all six organizations — and they are already behind schedule.
-    </p>
-
-    <p>
-      Their AI team is building a <strong>three-layer agentic platform architecture</strong>. n8n has been selected as the <strong>Layer 2 orchestration platform</strong> — the low-code engine that technical champions across departments will use to build complex workflow automations and agentic pipelines. The decision is fast: budget is allocated, desktop research is complete, and they are exploring n8n via a trial license.
-    </p>
-
-    <div class="arch">
-      <div class="arch-layer">
-        <div class="arch-num">1</div>
-        <div class="arch-info">
-          <div class="arch-tool">Copilot Studio</div>
-          <div class="arch-desc">Simple, low-security tasks. Business users with no technical background. Training provided. No sovereignty constraints.</div>
-        </div>
+  <!-- SIDE NAV -->
+  <nav class="sidenav">
+    <div class="sidenav-inner">
+      <div class="sidenav-label">Sections</div>
+      <a href="#background">01 Background</a>
+      <a href="#opportunity">02 Opportunity</a>
+      <a href="#contacts">03 Contacts</a>
+      <a href="#usecases">04 Use Cases</a>
+      <a href="#technical">05 Technical</a>
+      <a href="#journey">06 Journey</a>
+      <a href="#commercial">07 Commercial</a>
+      <a href="#nextsteps">08 Next Steps</a>
+      <a href="#risks">09 Risks</a>
+      <hr class="sidenav-divider">
+      <div class="sidenav-meta">
+        Auguste Kakneviciute<br>
+        Senior AE · n8n<br><br>
+        <span style="color:var(--accent2);">€57K – €105K / yr</span>
       </div>
-      <div class="arch-layer active">
-        <div class="arch-num">2</div>
-        <div class="arch-info">
-          <div class="arch-tool">
-            n8n Enterprise
-            <span class="n8n-in-arch">← We are here</span>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-tag">Active Deal · Abu Dhabi, UAE</div>
+      <h1 class="hero-title">DCD × <em>n8n</em></h1>
+      <p class="hero-sub">Department of Community Development — Abu Dhabi Government. Multi-entity agentic platform rollout across 6 social sector organizations. Self-hosted Azure. Decision imminent.</p>
+      <div class="hero-badges">
+        <span class="badge green">🟢 Decision Imminent</span>
+        <span class="badge red">⚡ Behind schedule</span>
+        <span class="badge">Enterprise · Self-hosted Azure</span>
+        <span class="badge">Azure Marketplace</span>
+        <span class="badge">€57K – €105K / yr</span>
+      </div>
+    </div>
+
+    <!-- 01 BACKGROUND -->
+    <section id="background">
+      <div class="sec-hd">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Background & Strategic Context</h2>
+      </div>
+
+      <p>DCD is the <strong>regulator and custodian of Abu Dhabi's entire social sector</strong>, overseeing five additional government entities. They are under board-level KPI pressure to deploy agentic AI capabilities across all six organizations — and are already behind their internal deadline.</p>
+
+      <p>Their AI team is building a <strong>three-layer agentic platform architecture</strong>. n8n has been selected as the <strong>Layer 2 orchestration platform</strong> — the low-code engine technical champions across departments will use to build workflow automations and agentic pipelines.</p>
+
+      <div class="arch">
+        <div class="arch-row">
+          <div class="arch-n">1</div>
+          <div>
+            <div class="arch-name">Copilot Studio</div>
+            <div class="arch-desc">Simple, low-security tasks. Business users with no technical background. No sovereignty constraints.</div>
           </div>
-          <div class="arch-desc">Complex workflow orchestration and agentic pipelines. Technical champions from each entity. Self-hosted on Azure. Sovereign by design. Reusable, scalable use cases.</div>
+        </div>
+        <div class="arch-row active">
+          <div class="arch-n">2</div>
+          <div>
+            <div class="arch-name">n8n Enterprise <span class="here-tag">← We are here</span></div>
+            <div class="arch-desc">Complex workflow orchestration and agentic pipelines. Technical champions from each entity. Self-hosted on Azure. Sovereign by design.</div>
+          </div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-n">3</div>
+          <div>
+            <div class="arch-name">Azure AI Foundry</div>
+            <div class="arch-desc">Highly customized multi-agent systems. Built by the core data science team. For the most complex, bespoke AI requirements.</div>
+          </div>
         </div>
       </div>
-      <div class="arch-layer">
-        <div class="arch-num">3</div>
-        <div class="arch-info">
-          <div class="arch-tool">Azure AI Foundry</div>
-          <div class="arch-desc">Highly customized multi-agent systems. Built by the core data science team. Sovereign infrastructure. For the most complex, bespoke AI requirements.</div>
-        </div>
-      </div>
-    </div>
 
-    <p>
-      <strong>Key non-negotiable:</strong> UAE data sovereignty. All data at rest and in transit must remain within UAE-sovereign infrastructure. Self-hosted on Azure is the only viable path, and they are fully prepared to manage deployment, upgrades, and maintenance themselves.
-    </p>
-  </section>
+      <div class="callout">
+        <strong>Key non-negotiable:</strong> UAE data sovereignty. All data at rest and in transit must remain within UAE-sovereign infrastructure. Self-hosted on Azure is the only viable path — DCD is fully prepared to manage deployment, upgrades, and maintenance themselves.
+      </div>
+    </section>
+
+    <!-- 02 OPPORTUNITY -->
+    <section id="opportunity">
+      <div class="sec-hd">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">The Opportunity</h2>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">6</div>
+          <div class="stat-lbl">Organizations: DCD + 5 social sector entities</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">1M+</div>
+          <div class="stat-lbl">Estimated executions in first 12 months</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">10–100</div>
+          <div class="stat-lbl">Initial users, scaling rapidly once live</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Q2 '26</div>
+          <div class="stat-lbl">Go-live target — already overdue</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">€57K</div>
+          <div class="stat-lbl">Entry point — 1.2M exec + Premium support</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">€105K</div>
+          <div class="stat-lbl">Recommended — 3.6M exec + Gold support</div>
+        </div>
+      </div>
+
+      <p>This is not a pilot. Budget is allocated, desktop research is complete, and n8n has been selected for Layer 2. The remaining steps are technical validation and procurement. <strong>Azure Marketplace is confirmed as the procurement path</strong> — a channel already in use, making this one of the quickest close paths available.</p>
+    </section>
+
+    <!-- 03 CONTACTS -->
+    <section id="contacts">
+      <div class="sec-hd">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Key Contacts</h2>
+      </div>
+
+      <div class="contacts">
+        <div class="contact gold">
+          <div class="av gold">AA</div>
+          <div>
+            <div class="c-name">Ahmed Al Falahi</div>
+            <div class="c-role">Division Head (AI & Data) — Ultimate sign-off on budget and procurement. On first call with Taurence, absent since.</div>
+            <span class="c-tag gold">Economic Buyer</span>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="av">AR</div>
+          <div>
+            <div class="c-name">Ahmad Al Rubaie</div>
+            <div class="c-role">Artificial Intelligence Advisor — Day-to-day decision owner. "The decision sits with me, the budget is assigned."</div>
+            <span class="c-tag">Decision Owner</span>
+          </div>
+        </div>
+
+        <div class="contact green">
+          <div class="av">SH</div>
+          <div>
+            <div class="c-name">Sri Harish Kalidass</div>
+            <div class="c-role">Senior Data Scientist — Main coordinator. Drives the evaluation, schedules sessions, completed the scoping doc.</div>
+            <span class="c-tag">Champion</span>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="av">JR</div>
+          <div>
+            <div class="c-name">Jorge Ramira</div>
+            <div class="c-role">Architecture lead — Owns solution design and multi-entity deployment. SPOC for the n8n SE.</div>
+            <span class="c-tag neutral">Architect</span>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="av">SG</div>
+          <div>
+            <div class="c-name">Sebastian Goslin</div>
+            <div class="c-role">Senior Data Scientist — Prior n8n exposure. Technical evaluator focused on scalability and development speed.</div>
+            <span class="c-tag neutral">Technical</span>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="av" style="font-size:10px;">+4</div>
+          <div>
+            <div class="c-name">Extended Team</div>
+            <div class="c-role">Arthur Britz, Manikandan, Venkata Pradeep, Aditya Kavoor — broader technical team involved in scoping.</div>
+            <span class="c-tag neutral">Technical</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn" style="margin-top:20px;">
+        <strong>Buying committee note:</strong> Ahmed Al Falahi (Division Head) must be in the commercial session for final sign-off. He was on the first Taurence call but has been absent from all Auguste-led meetings. Do not let this deal reach contract stage without his explicit buy-in.
+      </div>
+    </section>
+
+    <!-- 04 USE CASES -->
+    <section id="usecases">
+      <div class="sec-hd">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Confirmed Use Cases</h2>
+      </div>
+
+      <div class="use-cases">
+        <div class="uc">
+          <div class="uc-n">1</div>
+          <div>
+            <div class="uc-title">Agentic Document Processing</div>
+            <div class="uc-body">Long-context LLM workflows: summarization, document comparison, and drafting. Confirmed by Sebastian. Integrating with COMPASS (Core 42) and the in-house LLM stack.</div>
+          </div>
+        </div>
+        <div class="uc">
+          <div class="uc-n">2</div>
+          <div>
+            <div class="uc-title">Beneficiary Service Automation</div>
+            <div class="uc-body">DCD provides services to external beneficiaries (social sector applicants). n8n automates the backend: intake, document validation, application review, response generation. Human-in-the-loop for final approvals.</div>
+          </div>
+        </div>
+        <div class="uc">
+          <div class="uc-n">3</div>
+          <div>
+            <div class="uc-title">Employee Operational Efficiency</div>
+            <div class="uc-body">Day-to-day task automation across DCD and all social sector entities. Transcript extraction, action item capture, reporting, data sync across Microsoft 365, Databricks, and Azure Fabric.</div>
+          </div>
+        </div>
+        <div class="uc">
+          <div class="uc-n">4</div>
+          <div>
+            <div class="uc-title">Cross-entity Workflow Templates</div>
+            <div class="uc-body">DCD as the central orchestrator builds reusable, governed workflow templates deployable across all five social sector entities. Custom nodes required for ADGE integrations and internal applications.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 TECHNICAL -->
+    <section id="technical">
+      <div class="sec-hd">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Technical Setup & Requirements</h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <span class="tech-icon">🏗️</span>
+          <div class="tech-title">Deployment</div>
+          <div class="tech-body">Self-hosted Azure. One central production instance (multi-main) in DCD's Azure tenant. Queue mode across all environments. Dev / UAT / Pre-Prod / Prod.</div>
+        </div>
+        <div class="tech-card">
+          <span class="tech-icon">🏢</span>
+          <div class="tech-title">Multi-entity Architecture</div>
+          <div class="tech-body">DCD + 5 independent entities. Recommendation: separate instances per entity under one Enterprise license. Projects for isolation within DCD. Full data segregation required.</div>
+        </div>
+        <div class="tech-card">
+          <span class="tech-icon">🔐</span>
+          <div class="tech-title">Security & Governance</div>
+          <div class="tech-body">UAE data sovereignty (non-negotiable). SSO with SAML and LDAP. RBAC with custom roles. Azure Key Vault for external secrets. Audit logging, Git-based workflow versioning.</div>
+        </div>
+        <div class="tech-card">
+          <span class="tech-icon">🔌</span>
+          <div class="tech-title">Key Integrations</div>
+          <div class="tech-body">ADGE, COMPASS (Core 42), webMethods API Gateway, LLM stack, Microsoft 365 (Teams, Outlook), Databricks, Microsoft Fabric, Azure Blob / SQL.</div>
+        </div>
+        <div class="tech-card">
+          <span class="tech-icon">🧩</span>
+          <div class="tech-title">Custom Nodes</div>
+          <div class="tech-body">Required for government-specific and external application integrations. Deployment approach across multiple instances to be confirmed in technical session.</div>
+        </div>
+        <div class="tech-card">
+          <span class="tech-icon">☁️</span>
+          <div class="tech-title">Cloud Stack</div>
+          <div class="tech-body">Full Microsoft Azure + M365. Azure AI Foundry for Layer 3. Databricks for ML. Microsoft Purview for data governance. Azure Marketplace for procurement.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 JOURNEY -->
+    <section id="journey">
+      <div class="sec-hd">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">Journey to Date</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">5 May 2026</div>
+          <div class="tl-title">First contact — Scoping call with Taurence (SDR)</div>
+          <div class="tl-body">DCD reached out proactively. Multi-entity agentic architecture explained. Enterprise confirmed as the right fit. Auguste assigned as AE.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">6 May 2026</div>
+          <div class="tl-title">First AE call — Licensing & architecture overview</div>
+          <div class="tl-body">Covered enterprise model, execution-based pricing, unlimited users/instances, multi-entity setup, RBAC, projects. Scoping doc shared. Urgency confirmed: "should have been done last week."</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">7 May 2026</div>
+          <div class="tl-title">Commercial alignment call</div>
+          <div class="tl-body">Licensing tiers walked through. Azure Marketplace confirmed. Three volume options introduced: 1.2M / 3.6M / 6M executions/year. Support packages (Premium vs Gold) presented.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">8 May 2026</div>
+          <div class="tl-title">Follow-up email — commercial summary sent</div>
+          <div class="tl-body">Indicative range €57K – €80K shared. Gold support recommended. Critical ask: return the scoping document.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">12 May 2026</div>
+          <div class="tl-title">Scoping document received from DCD</div>
+          <div class="tl-body">Confirmed: 1M+ executions in 12 months, full Azure stack, multi-entity setup, Q2 2026 go-live target.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">14 May 2026</div>
+          <div class="tl-title">Technical session scheduled</div>
+          <div class="tl-body">Sri followed up on SE availability. Locked in: Mon 18 May, 2:00–3:30 PM. Commercial session to follow mid-week.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot now"></div>
+          <div class="tl-date now">
+            <span class="tl-now-tag">◉ You are here</span>
+          </div>
+          <div class="tl-date now">18 May 2026 · 2:00 PM</div>
+          <div class="tl-title">Technical session with Solution Engineer</div>
+          <div class="tl-body">90 minutes. Architecture validation, platform demo, enterprise features, security, multi-entity deployment. DCD: Sri, Sebastian, Jorge + broader technical group.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot future"></div>
+          <div class="tl-date future">Tue–Wed 19–21 May</div>
+          <div class="tl-title">Commercial session — Full stakeholder group</div>
+          <div class="tl-body">Commercial proposal with Ahmad Al Rubaie, Ahmed Al Falahi, and wider team. Agree on execution tier, support package, procurement path. Target: go / no-go decision.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot future"></div>
+          <div class="tl-date future">Post-commercial session</div>
+          <div class="tl-title">Order form + Azure Marketplace private offer</div>
+          <div class="tl-body">Order form signed → license key issued same day. Azure private offer issued simultaneously. DCD can begin enterprise deployment immediately.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 COMMERCIAL -->
+    <section id="commercial">
+      <div class="sec-hd">
+        <span class="sec-num">07</span>
+        <h2 class="sec-title">Commercial Proposal</h2>
+      </div>
+
+      <div class="commercial-grid">
+        <div class="com-card">
+          <div class="com-option">Option A — Starter</div>
+          <div class="com-price">€57K <span>/ yr</span></div>
+          <div class="com-sub">1.2M executions + Premium support</div>
+          <div class="com-row"><span class="com-row-lbl">Enterprise license</span><span class="com-row-val">~€32K</span></div>
+          <div class="com-row"><span class="com-row-lbl">Executions</span><span class="com-row-val">1.2M / yr</span></div>
+          <div class="com-row"><span class="com-row-lbl">Premium support</span><span class="com-row-val">€25K</span></div>
+          <div class="com-row"><span class="com-row-lbl">SLAs + CS manager</span><span class="com-row-val">✓</span></div>
+          <div class="com-row"><span class="com-row-lbl">Dedicated Slack / live training</span><span class="com-row-val" style="color:var(--dim);">✗</span></div>
+        </div>
+
+        <div class="com-card rec">
+          <div class="rec-badge">Recommended</div>
+          <div class="com-option">Option B — Right-sized</div>
+          <div class="com-price">€80K <span>/ yr</span></div>
+          <div class="com-sub">3.6M executions + Premium support</div>
+          <div class="com-row"><span class="com-row-lbl">Enterprise license</span><span class="com-row-val">~€56K</span></div>
+          <div class="com-row"><span class="com-row-lbl">Executions</span><span class="com-row-val">3.6M / yr</span></div>
+          <div class="com-row"><span class="com-row-lbl">Premium support</span><span class="com-row-val">€25K</span></div>
+          <div class="com-row"><span class="com-row-lbl">Volume discount vs A</span><span class="com-row-val">✓ significant</span></div>
+          <div class="com-row"><span class="com-row-lbl">Headroom for 6 entities</span><span class="com-row-val">✓</span></div>
+        </div>
+
+        <div class="com-card full">
+          <div class="com-option">Option C — Best value for self-hosted at scale</div>
+          <div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:4px;">
+            <div class="com-price">€105K <span>/ yr</span></div>
+            <div style="font-size:13px;color:var(--muted);">3.6M executions + Gold support</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;">
+            <div class="com-row"><span class="com-row-lbl">Enterprise license</span><span class="com-row-val">~€56K</span></div>
+            <div class="com-row"><span class="com-row-lbl">Gold support</span><span class="com-row-val">€50K</span></div>
+            <div class="com-row"><span class="com-row-lbl">Dedicated Slack channel</span><span class="com-row-val">✓</span></div>
+            <div class="com-row"><span class="com-row-lbl">Live training (month 1)</span><span class="com-row-val">✓</span></div>
+            <div class="com-row"><span class="com-row-lbl">SE deployment support</span><span class="com-row-val">✓</span></div>
+            <div class="com-row"><span class="com-row-lbl">Architecture review</span><span class="com-row-val">✓</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Why Gold support matters here:</strong> DCD is self-hosting a complex multi-entity setup on Azure with custom nodes and agentic workflows. Gold's month-1 SE support and Slack channel directly address the risk of a slow or troubled start. Given the political urgency and board-level KPI pressure, a rough launch could stall the rollout across all six entities.
+      </div>
+
+      <p style="margin-top:16px;"><strong>Volume strategy:</strong> Starting at 1.2M is fine if budget is the constraint — but topping up mid-contract is always more expensive than sizing correctly upfront. With 6 organizations and active KPIs on automation, 1.2M may be consumed faster than anticipated.</p>
+    </section>
+
+    <!-- 08 NEXT STEPS -->
+    <section id="nextsteps">
+      <div class="sec-hd">
+        <span class="sec-num">08</span>
+        <h2 class="sec-title">Immediate Next Steps</h2>
+      </div>
+
+      <div class="next-steps">
+        <div class="ns now">
+          <div class="ns-date">Mon 18 May · 2 PM</div>
+          <div class="ns-text"><strong>Technical session</strong> — 90 min with SE + platform demo. Architecture, security, multi-entity deployment, enterprise features. Send agenda topics in advance.</div>
+        </div>
+        <div class="ns">
+          <div class="ns-date">Tue–Wed 19–21 May</div>
+          <div class="ns-text"><strong>Commercial alignment session</strong> — Full stakeholder group. Confirm <strong>Ahmed Al Falahi is on the call</strong>. Present options, agree on tier and support package, confirm procurement path.</div>
+        </div>
+        <div class="ns">
+          <div class="ns-date">Same week</div>
+          <div class="ns-text"><strong>Order form via DocuSign</strong> — Target same-day signature, license key issuance, and Azure Marketplace private offer simultaneously.</div>
+        </div>
+        <div class="ns">
+          <div class="ns-date muted">Post-signature</div>
+          <div class="ns-text"><strong>Deployment kick-off</strong> — Enterprise key applied. Jorge leads Azure deployment. SE on-hand for Gold support customers. Community version in lower envs upgrades immediately.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 RISKS -->
+    <section id="risks">
+      <div class="sec-hd">
+        <span class="sec-num">09</span>
+        <h2 class="sec-title">Risks & Watch-outs</h2>
+      </div>
+
+      <div class="risks">
+        <div class="risk">
+          <div class="risk-dot high"></div>
+          <div>
+            <div class="risk-lv high">High</div>
+            <div class="risk-title">Timeline pressure is real — and self-imposed</div>
+            <div class="risk-body">DCD stated they are "behind schedule" and deployment "should have been done last week." Urgency is real but so is fragility — any delay in technical or commercial sessions risks a stall. Keep cadence tight.</div>
+          </div>
+        </div>
+        <div class="risk">
+          <div class="risk-dot high"></div>
+          <div>
+            <div class="risk-lv high">High</div>
+            <div class="risk-title">Division Head missing from all recent calls</div>
+            <div class="risk-body">Ahmed Al Falahi (ultimate sign-off) was on the first Taurence call but absent from all Auguste-led sessions. The commercial session needs him present. Do not let the deal reach contract stage without his explicit buy-in.</div>
+          </div>
+        </div>
+        <div class="risk">
+          <div class="risk-dot high"></div>
+          <div>
+            <div class="risk-lv high">High</div>
+            <div class="risk-title">Multi-entity architecture complexity</div>
+            <div class="risk-body">Separate instances across 5-6 government entities, full data isolation, custom nodes, and a single license key is non-trivial. The technical session must validate this thoroughly — any ambiguity post-sale erodes confidence and delays deployment.</div>
+          </div>
+        </div>
+        <div class="risk">
+          <div class="risk-dot med"></div>
+          <div>
+            <div class="risk-lv med">Med</div>
+            <div class="risk-title">Volume under-sizing risk</div>
+            <div class="risk-body">DCD estimates 1M+ executions in year 1 but acknowledged it's a rough number with significant upside. With 6 entities and active automation KPIs, the 1.2M quota could be consumed faster than expected. Early renewals are always more expensive.</div>
+          </div>
+        </div>
+        <div class="risk">
+          <div class="risk-dot med"></div>
+          <div>
+            <div class="risk-lv med">Med</div>
+            <div class="risk-title">Procurement process not fully mapped</div>
+            <div class="risk-body">Azure Marketplace is the confirmed route, but internal procurement approvals (CDIT, IT dept) are not fully mapped. Jorge confirmed community version can be deployed in lower envs now, but production requires the license key — track this dependency carefully.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 </div>
 
-<!-- SECTION 02 — OPPORTUNITY -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <h2 class="section-title">The Opportunity</h2>
-    </div>
+<footer>
+  <span>Prepared by Auguste Kakneviciute · n8n Enterprise Sales</span>
+  <span>DCD × n8n · May 2026 · Confidential</span>
+  <span>n8n.io</span>
+</footer>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value">6</div>
-        <div class="stat-label">Organizations covered: DCD + 5 social sector entities</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">1M+</div>
-        <div class="stat-label">Estimated executions in first 12 months (conservative)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">10 – 100</div>
-        <div class="stat-label">Initial users, scaling rapidly once platform is live</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">Q2 2026</div>
-        <div class="stat-label">Target go-live — already overdue, urgency is real</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">€57K</div>
-        <div class="stat-label">Entry point (1.2M exec + Premium support)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">€105K</div>
-        <div class="stat-label">Recommended (3.6M exec + Gold support)</div>
-      </div>
-    </div>
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidenav a');
 
-    <p>
-      This is not a pilot. DCD has already allocated the budget, completed desktop research, and identified n8n as the right tool for Layer 2. The only remaining steps are technical validation and procurement. <strong>Procurement is via Azure Marketplace</strong> — a channel they already use and have fast-tracked, making this one of the quickest close paths available.
-    </p>
-  </section>
-</div>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.sidenav a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
 
-<!-- SECTION 03 — KEY CONTACTS -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Key Contacts</h2>
-    </div>
-
-    <div class="contacts">
-      <div class="contact decision">
-        <div class="avatar gold">AA</div>
-        <div>
-          <div class="contact-name">Ahmed Al Falahi</div>
-          <div class="contact-role">Division Head (AI & Data) — Ultimate sign-off on budget and procurement</div>
-          <span class="contact-tag gold">Economic Buyer</span>
-        </div>
-      </div>
-
-      <div class="contact">
-        <div class="avatar">AR</div>
-        <div>
-          <div class="contact-name">Ahmad Al Rubaie</div>
-          <div class="contact-role">Artificial Intelligence Advisor — Day-to-day decision owner. Confirmed budget is assigned and decision is his to make.</div>
-          <span class="contact-tag">Decision Owner</span>
-        </div>
-      </div>
-
-      <div class="contact champion">
-        <div class="avatar">SH</div>
-        <div>
-          <div class="contact-name">Sri Harish Kalidass</div>
-          <div class="contact-role">Senior Data Scientist — Main coordinator and n8n contact. Driving the evaluation day-to-day, scheduling sessions, completing scoping doc.</div>
-          <span class="contact-tag">Champion</span>
-        </div>
-      </div>
-
-      <div class="contact">
-        <div class="avatar">JR</div>
-        <div>
-          <div class="contact-name">Jorge Ramira</div>
-          <div class="contact-role">Data Science / Architecture — Owns solution design and multi-entity deployment architecture. SPOC for the n8n SE.</div>
-          <span class="contact-tag neutral">Architect</span>
-        </div>
-      </div>
-
-      <div class="contact">
-        <div class="avatar">SG</div>
-        <div>
-          <div class="contact-name">Sebastian Goslin</div>
-          <div class="contact-role">Senior Data Scientist — Prior n8n exposure. Technical evaluator and future platform builder. Focused on scalability and speed of development.</div>
-          <span class="contact-tag neutral">Technical</span>
-        </div>
-      </div>
-
-      <div class="contact">
-        <div class="avatar">+</div>
-        <div>
-          <div class="contact-name">Extended Team</div>
-          <div class="contact-role">Arthur Britz, Mani (Manikandan), Pradeep (Venkata), Aditya Kavoor — broader technical team involved in scoping and deployment.</div>
-          <span class="contact-tag neutral">Technical Team</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="highlight-box">
-      <strong>Note on buying committee:</strong> Ahmed Al Rubaie is the stated decision owner — "the decision sits with me, the budget is assigned." Ahmed Al Falahi (his boss) is the division head and likely needs to be present in the commercial session for final sign-off. Do not skip multi-threading to the top.
-    </div>
-  </section>
-</div>
-
-<!-- SECTION 04 — CONFIRMED USE CASES -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Confirmed Use Cases</h2>
-    </div>
-
-    <div class="use-cases">
-      <div class="use-case">
-        <div class="uc-num">1</div>
-        <div>
-          <div class="uc-title">Agentic Document Processing</div>
-          <div class="uc-body">Long-context LLM workflows: summarization, comparison, and drafting for large documents. Initial use case class confirmed by Sebastian. Integrating with COMPASS (Core 42) and the in-house LLM stack.</div>
-        </div>
-      </div>
-
-      <div class="use-case">
-        <div class="uc-num">2</div>
-        <div>
-          <div class="uc-title">Beneficiary Service Automation</div>
-          <div class="uc-body">DCD provides services to external beneficiaries (social sector applicants). n8n will automate the backend: intake, document extraction and validation, application review, response generation. Human-in-the-loop for final approvals.</div>
-        </div>
-      </div>
-
-      <div class="use-case">
-        <div class="uc-num">3</div>
-        <div>
-          <div class="uc-title">Employee Operational Efficiency</div>
-          <div class="uc-body">Day-to-day task automation for DCD and social sector employees. Transcript extraction, action item capture, reporting, data sync across platforms including Microsoft 365 (Teams, Outlook), Databricks, and Azure Fabric.</div>
-        </div>
-      </div>
-
-      <div class="use-case">
-        <div class="uc-num">4</div>
-        <div>
-          <div class="uc-title">Cross-entity Workflow Templates</div>
-          <div class="uc-body">DCD as the central orchestrator will build reusable, governed workflow templates that can be deployed across the five social sector entities. Custom nodes required for ADGE integrations and internal custom applications.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- SECTION 05 — TECHNICAL SETUP -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Technical Setup & Requirements</h2>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <span class="card-icon">🏗️</span>
-        <div class="card-title">Deployment</div>
-        <div class="card-body">Self-hosted on Azure. One central production instance (multi-main) hosted in DCD's Azure tenant. Queue mode across all environments. Dev / UAT / Pre-Prod / Prod.</div>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🏢</span>
-        <div class="card-title">Multi-entity Architecture</div>
-        <div class="card-body">DCD + 5 independent government entities. Recommendation: separate instances per entity under one Enterprise license. Projects for isolation within DCD. Full data segregation required.</div>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🔐</span>
-        <div class="card-title">Security & Governance</div>
-        <div class="card-body">UAE data sovereignty (non-negotiable). SSO with SAML and LDAP. RBAC with custom roles. Azure Key Vault for external secrets. Audit logging, workflow versioning via Git.</div>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🔌</span>
-        <div class="card-title">Key Integrations</div>
-        <div class="card-body">ADGE (Abu Dhabi Government Entities), COMPASS (Core 42), webMethods API Gateway, LLM stack, Microsoft 365 (Teams, Outlook), Databricks, Microsoft Fabric, Azure Blob / SQL.</div>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">🧩</span>
-        <div class="card-title">Custom Nodes</div>
-        <div class="card-body">Custom node development required for complex integrations with external and government-specific applications. To be clarified: deployment across multiple instances.</div>
-      </div>
-
-      <div class="card">
-        <span class="card-icon">☁️</span>
-        <div class="card-title">Cloud Stack</div>
-        <div class="card-body">Full Microsoft Azure and M365 stack. Azure AI Foundry for Layer 3. Databricks for ML. Microsoft Purview for governance. Azure Marketplace for procurement.</div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- SECTION 06 — JOURNEY TO DATE -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <h2 class="section-title">Journey to Date</h2>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">5 May 2026</div>
-        <div class="timeline-title">First contact — Scoping call with Taurence (SDR)</div>
-        <div class="timeline-body">DCD reached out proactively. Multi-entity agentic architecture explained. Self-hosted enterprise confirmed as the right fit. Auguste assigned as AE.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">6 May 2026</div>
-        <div class="timeline-title">First AE call — Licensing & architecture overview</div>
-        <div class="timeline-body">Auguste intro call. Covered enterprise model, execution-based pricing, unlimited users/instances, multi-entity setup, projects and RBAC. Scoping doc shared. Urgency confirmed: "should have been done last week."</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">7 May 2026</div>
-        <div class="timeline-title">Commercial alignment call</div>
-        <div class="timeline-body">Licensing tiers walked through. Azure Marketplace confirmed as procurement path. Three volume options introduced: 1.2M / 3.6M / 6M executions per year. Support packages (Premium vs Gold) presented. Technical session agreed as next step.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">8 May 2026</div>
-        <div class="timeline-title">Follow-up email — commercial summary</div>
-        <div class="timeline-body">Written summary sent. Indicative range €57K – €80K. Gold support recommended for self-hosted at scale. Critical ask: return scoping document.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">12 May 2026</div>
-        <div class="timeline-title">Scoping document received</div>
-        <div class="timeline-body">DCD completed and returned the scoping document. Confirmed: 1M+ executions expected in 12 months, full Azure stack, multi-entity setup, Q2 2026 go-live target.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">14 May 2026</div>
-        <div class="timeline-title">Sri follows up — technical session confirmation</div>
-        <div class="timeline-body">Sri chased Auguste for SE availability. Sessions locked in: Technical session Monday 18 May, 2 – 3:30 PM. Commercial session mid-week following.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot current"></div>
-        <div class="timeline-date">18 May 2026 — You are here</div>
-        <div class="timeline-title">Technical session with SE — 2:00 – 3:30 PM</div>
-        <div class="timeline-body">90-minute session with Solution Engineer. Architecture validation, platform demo, deep dive on enterprise features, security, and multi-entity deployment. DCD team: Sri, Sebastian, Jorge + broader technical group.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot future"></div>
-        <div class="timeline-date future">Tue / Wed 19–21 May</div>
-        <div class="timeline-title">Commercial session — Full stakeholder group</div>
-        <div class="timeline-body">Commercial proposal presented to Ahmad Al Rubaie, Ahmad Al Falahi, and wider team. Agree on execution tier, support package, and procurement path. Target: go / no-go decision.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-dot future"></div>
-        <div class="timeline-date future">Following commercial session</div>
-        <div class="timeline-title">Order form + Azure Marketplace private offer</div>
-        <div class="timeline-body">Order form signed → license key issued same day. Azure Marketplace private offer issued. DCD can deploy enterprise immediately. Procurement confirmed in days, not weeks.</div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- SECTION 07 — COMMERCIAL PROPOSAL -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <h2 class="section-title">Commercial Proposal</h2>
-    </div>
-
-    <div class="commercial-options">
-      <div class="commercial-card">
-        <div class="commercial-option-label">Option A — Starter</div>
-        <div class="commercial-price">€57K <span>/ yr</span></div>
-        <div class="commercial-period">1.2M executions + Premium support</div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Enterprise License</span>
-          <span class="commercial-line-val">~€32K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Executions</span>
-          <span class="commercial-line-val">1.2M / yr</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Support</span>
-          <span class="commercial-line-val">Premium — €25K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">SLA + CS manager</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Live training / Slack</span>
-          <span class="commercial-line-val">✗</span>
-        </div>
-      </div>
-
-      <div class="commercial-card recommended">
-        <div class="rec-tag">Recommended</div>
-        <div class="commercial-option-label">Option B — Right-sized</div>
-        <div class="commercial-price">€80K <span>/ yr</span></div>
-        <div class="commercial-period">3.6M executions + Premium support</div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Enterprise License</span>
-          <span class="commercial-line-val">~€56K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Executions</span>
-          <span class="commercial-line-val">3.6M / yr</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Support</span>
-          <span class="commercial-line-val">Premium — €25K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Significant volume discount</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Headroom for all 6 entities</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="commercial-card" style="margin-bottom:12px;">
-      <div class="commercial-option-label">Option C — Best value</div>
-      <div class="commercial-price">€105K <span>/ yr</span></div>
-      <div class="commercial-period">3.6M executions + Gold support</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
-        <div class="commercial-line">
-          <span class="commercial-line-label">Enterprise License</span>
-          <span class="commercial-line-val">~€56K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Gold Support</span>
-          <span class="commercial-line-val">€50K</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Dedicated Slack channel</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Live training (month 1)</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Hands-on SE deployment support</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-        <div class="commercial-line">
-          <span class="commercial-line-label">Architecture review</span>
-          <span class="commercial-line-val">✓</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="highlight-box">
-      <strong>Why push for Gold support:</strong> DCD is self-hosting a complex multi-entity setup on Azure with custom nodes and agentic workflows — this is a non-trivial deployment. Gold's hands-on SE support in month 1 and the dedicated Slack channel directly address the risk of a slow or difficult start. Given the political urgency and KPI pressure, a rough launch could stall the whole rollout across all six entities.
-    </div>
-
-    <p style="margin-top:16px;">
-      <strong>Volume strategy:</strong> Starting at 1.2M is fine if budget is the constraint — but remind them: topping up mid-contract is always more expensive than sizing correctly upfront. With 6 organizations and active KPIs on automation, 1.2M may be consumed faster than expected.
-    </p>
-  </section>
-</div>
-
-<!-- SECTION 08 — NEXT STEPS -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">08</span>
-      <h2 class="section-title">Immediate Next Steps</h2>
-    </div>
-
-    <div class="next-steps">
-      <div class="next-step active">
-        <div class="ns-date">Mon 18 May · 2 PM</div>
-        <div class="ns-text"><strong>Technical session</strong> — 90 min with SE + platform demo. Validate architecture, security, multi-entity deployment, enterprise features. Auguste to send agenda topics in advance.</div>
-      </div>
-      <div class="next-step">
-        <div class="ns-date">Tue–Wed 19–21 May</div>
-        <div class="ns-text"><strong>Commercial alignment session</strong> — Full stakeholder group including Ahmad Al Falahi (Division Head). Present commercial options, agree on execution tier + support package, confirm procurement path.</div>
-      </div>
-      <div class="next-step">
-        <div class="ns-date">Same week</div>
-        <div class="ns-text"><strong>Order form via DocuSign</strong> — Once aligned, issue order form. Target same-day signature and license key issuance. Azure Marketplace private offer issued simultaneously.</div>
-      </div>
-      <div class="next-step">
-        <div class="ns-date muted">Following signature</div>
-        <div class="ns-text"><strong>Deployment kick-off</strong> — Enterprise license key applied. DCD/Jorge leads Azure deployment. SE on-hand for Gold support customers. Community version in lower envs can be upgraded immediately.</div>
-      </div>
-    </div>
-
-    <div class="highlight-box" style="margin-top:20px;">
-      <strong>Blocker to watch:</strong> Make sure Ahmad Al Falahi is on the commercial call — Sri confirmed he was in the very first Taurence call but has been absent since. This deal needs the Division Head in the room for final approval.
-    </div>
-  </section>
-</div>
-
-<!-- SECTION 09 — RISKS -->
-<div class="wrapper">
-  <section>
-    <div class="section-header">
-      <span class="section-num">09</span>
-      <h2 class="section-title">Risks & Watch-outs</h2>
-    </div>
-
-    <div class="risks">
-      <div class="risk">
-        <div>
-          <div class="risk-level high">High</div>
-          <div class="risk-title">Timeline pressure is real — and self-imposed</div>
-          <div class="risk-body">DCD said they are "behind schedule" and the deployment "should have been done last week." This creates urgency but also fragility. If there are delays in the technical session or commercial alignment, the deal could stall or pivot. Keep cadence tight.</div>
-        </div>
-      </div>
-
-      <div class="risk">
-        <div>
-          <div class="risk-level high">High</div>
-          <div class="risk-title">Key stakeholder missing from recent calls</div>
-          <div class="risk-body">Ahmad Al Falahi (Division Head and ultimate sign-off) was on the first Taurence call but absent from all Auguste-led calls. The commercial session needs him present. Do not let the deal reach contract stage without his explicit buy-in.</div>
-        </div>
-      </div>
-
-      <div class="risk">
-        <div>
-          <div class="risk-level high">High</div>
-          <div class="risk-title">Multi-entity architecture is complex — validate thoroughly</div>
-          <div class="risk-body">Separate instances across 5-6 government entities, data isolation, custom nodes, and a single license key is a non-trivial setup. The technical session must give the SE enough time to validate this. Any ambiguity could delay deployment and erode confidence post-sale.</div>
-        </div>
-      </div>
-
-      <div class="risk">
-        <div>
-          <div class="risk-level med">Med</div>
-          <div class="risk-title">Volume under-sizing risk</div>
-          <div class="risk-body">DCD estimates 1M+ executions in year 1 but acknowledged this is a rough estimate with significant upside. If they go with 1.2M and ramp fast (6 entities + KPI pressure), they may hit the quota early. An early renewal is always more expensive.</div>
-        </div>
-      </div>
-
-      <div class="risk">
-        <div>
-          <div class="risk-level med">Med</div>
-          <div class="risk-title">Procurement process opacity</div>
-          <div class="risk-body">Azure Marketplace was confirmed as the preferred route. However the exact internal procurement approvals (CDIT, IT department) are not fully mapped. Jorge confirmed community version can be deployed in lower envs already — but production requires the license. Track this carefully.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- FOOTER -->
-<div class="wrapper">
-  <footer>
-    <span>Prepared by Auguste Kakneviciute · n8n Enterprise Sales</span>
-    <span>DCD × n8n · May 2026 · Confidential</span>
-    <span>n8n.io</span>
-  </footer>
-</div>
+sections.forEach(s => observer.observe(s));
+</script>
 
 </body>
 </html>
